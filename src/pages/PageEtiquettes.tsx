@@ -3,6 +3,7 @@ import axios from 'axios'
 import EnTete from '../composants/disposition/EnTete'
 import Badge from '../composants/ui/Badge'
 import ChampTexte from '../composants/ui/ChampTexte'
+import Bouton from '../composants/ui/Bouton'
 import EtatVide from '../composants/ui/EtatVide'
 import { IconeCorbeille, IconeEtiquette, IconePlus, IconeCrayon } from '../composants/ui/Icones'
 import { useCreerEtiquette, useEtiquettes, useSupprimerEtiquette, useModifierEtiquette } from '../hooks/useEtiquettes'
@@ -71,7 +72,7 @@ export default function PageEtiquettes() {
 
       <main className="mx-auto max-w-2xl px-4 py-6 sm:px-6 sm:py-8">
         <h1 className="font-display text-2xl font-bold">Étiquettes</h1>
-        <p className="mt-1 font-arial text-base text-fg-muted">
+        <p className="mt-1 text-base text-fg-muted">
           Classez vos contacts pour les retrouver en un clin d'œil.
         </p>
 
@@ -102,14 +103,9 @@ export default function PageEtiquettes() {
               />
             </div>
 
-            <button
-              type="submit"
-              disabled={creerEtiquette.isPending}
-              className="flex items-center gap-1.5 rounded-full bg-success px-5 py-2.5 text-sm font-semibold text-white hover:bg-success/90 disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              <IconePlus className="h-4 w-4" />
+            <Bouton type="submit" disabled={creerEtiquette.isPending} icone={<IconePlus className="h-4 w-4" />}>
               {creerEtiquette.isPending ? 'Création...' : 'Créer'}
-            </button>
+            </Bouton>
           </div>
         </form>
 

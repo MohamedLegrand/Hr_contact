@@ -2,6 +2,7 @@ import { useState, type SubmitEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 import ChampTexte from '../composants/ui/ChampTexte'
+import Bouton from '../composants/ui/Bouton'
 import { IconeCadenas, IconeContacts, IconeEnveloppe, IconeRetour, IconeValider } from '../composants/ui/Icones'
 
 export default function PageInscription() {
@@ -34,10 +35,10 @@ export default function PageInscription() {
     <div className="flex min-h-screen flex-col bg-canvas text-fg-default lg:flex-row">
       <div className="hidden flex-1 flex-col justify-center gap-6 border-r border-border bg-subtle px-12 lg:flex">
         <span className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">HR-Contact</span>
-        <h2 className="font-serif text-xl font-bold leading-snug text-fg-default">
+        <h2 className="font-display text-xl font-bold leading-snug text-fg-default">
           Votre carnet d'adresses professionnel, <span className="text-accent">enfin organisé</span>.
         </h2>
-        <p className="font-arial text-base text-fg-muted">
+        <p className="text-base text-fg-muted">
           Recherchez facilement, classez avec des étiquettes, collaborez avec toute l'équipe.
         </p>
         <ul className="flex flex-col gap-3 text-xs">
@@ -142,14 +143,14 @@ export default function PageInscription() {
               erreur={erreurConfirmation ?? undefined}
             />
 
-            <button
+            <Bouton
               type="submit"
               disabled={enCours}
-              className="mt-2 flex items-center justify-center gap-2 rounded-full bg-success px-5 py-2.5 text-base font-semibold text-white hover:bg-success/90 disabled:cursor-not-allowed disabled:opacity-60"
+              className="mt-2 w-full text-base"
+              icone={<IconeValider className="h-5 w-5" />}
             >
-              <IconeValider className="h-5 w-5" />
               {enCours ? 'Création...' : 'Créer un compte'}
-            </button>
+            </Bouton>
           </form>
 
           <p className="mt-6 text-center text-sm text-fg-muted">

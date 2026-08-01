@@ -63,7 +63,7 @@ export default function PageAccueil() {
             <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-fg-default sm:text-5xl">
               Votre <span className="text-success">carnet d'adresses</span> professionnel
             </h1>
-            <p className="mx-auto mt-4 max-w-xl font-arial text-base text-fg-muted sm:text-lg">
+            <p className="mx-auto mt-4 max-w-xl text-base text-fg-muted sm:text-lg">
               Centralisez, recherchez et partagez les contacts de votre entreprise en toute simplicité.
             </p>
             <Link
@@ -83,7 +83,7 @@ export default function PageAccueil() {
                   <Icone className="h-5 w-5" />
                 </span>
                 <h2 className="mt-4 font-display text-lg font-semibold text-fg-default">{titre}</h2>
-                <p className="mt-2 font-arial text-sm text-fg-muted">{description}</p>
+                <p className="mt-2 text-sm text-fg-muted">{description}</p>
               </div>
             ))}
           </div>

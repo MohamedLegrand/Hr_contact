@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import type { Contact } from '../../types'
 import Avatar from '../ui/Avatar'
 import Badge from '../ui/Badge'
+import BoutonIcone from '../ui/BoutonIcone'
 import { IconeCorbeille, IconeEtoile, IconeEtoilePleine } from '../ui/Icones'
 import { useSupprimerContact, useModifierContact } from '../../hooks/useMutationsContact'
 
@@ -35,19 +36,19 @@ function LigneContact({ contact }: { contact: Contact }) {
       className="cursor-pointer border-b border-border hover:bg-subtle transition-colors"
     >
       <td className="pl-4 py-3 w-10">
-        <button
-          type="button"
+        <BoutonIcone
           onClick={handleToggleFavori}
           disabled={modifierContact.isPending}
+          ton="attention"
           aria-label={contact.est_favori ? 'Retirer des favoris' : 'Ajouter aux favoris'}
-          className="rounded p-1 text-fg-muted hover:bg-canvas hover:text-attention"
-        >
-          {contact.est_favori ? (
-            <IconeEtoilePleine className="h-4 w-4 text-attention" />
-          ) : (
-            <IconeEtoile className="h-4 w-4 text-fg-muted/40 hover:text-attention" />
-          )}
-        </button>
+          icone={
+            contact.est_favori ? (
+              <IconeEtoilePleine className="h-4 w-4 text-attention" />
+            ) : (
+              <IconeEtoile className="h-4 w-4 text-fg-muted/40" />
+            )
+          }
+        />
       </td>
       <td className="px-4 py-3">
         <div className="flex items-center gap-3">
@@ -86,13 +87,12 @@ function LigneContact({ contact }: { contact: Contact }) {
         </div>
       </td>
       <td className="px-4 py-3 text-right">
-        <button
+        <BoutonIcone
           onClick={handleSupprimer}
+          ton="danger"
           aria-label="Supprimer le contact"
-          className="rounded p-1.5 text-fg-muted hover:bg-danger/10 hover:text-danger"
-        >
-          <IconeCorbeille className="h-4 w-4" />
-        </button>
+          icone={<IconeCorbeille className="h-4 w-4" />}
+        />
       </td>
     </tr>
   )

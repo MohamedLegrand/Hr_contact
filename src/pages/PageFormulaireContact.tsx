@@ -2,6 +2,7 @@ import { useEffect, useState, type SubmitEvent } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import EnTete from '../composants/disposition/EnTete'
 import ChampTexte from '../composants/ui/ChampTexte'
+import Bouton from '../composants/ui/Bouton'
 import { useContact } from '../hooks/useContacts'
 import { useCreerContact, useModifierContact } from '../hooks/useMutationsContact'
 import { useEtiquettes } from '../hooks/useEtiquettes'
@@ -115,7 +116,7 @@ export default function PageFormulaireContact() {
           </p>
         )}
 
-        <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-4 rounded-lg border border-border p-4 sm:p-6">
+        <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-4 rounded-lg border border-border p-6 sm:p-8">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <ChampTexte
               id="prenom"
@@ -314,14 +315,14 @@ export default function PageFormulaireContact() {
             </div>
           )}
 
-          <button
+          <Bouton
             type="submit"
             disabled={enCours}
-            className="mt-2 flex items-center justify-center gap-2 rounded-full bg-success px-5 py-2.5 text-base font-semibold text-white hover:bg-success/90 disabled:cursor-not-allowed disabled:opacity-60"
+            className="mt-2 w-full text-base"
+            icone={<IconeValider className="h-5 w-5" />}
           >
-            <IconeValider className="h-5 w-5" />
             {enCours ? 'Enregistrement...' : modeEdition ? 'Enregistrer' : 'Créer le contact'}
-          </button>
+          </Bouton>
         </form>
       </main>
     </div>

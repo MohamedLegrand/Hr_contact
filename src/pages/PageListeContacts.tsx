@@ -61,13 +61,13 @@ export default function PageListeContacts() {
           <div>
             <h1 className="font-display text-2xl font-bold">Contacts</h1>
             {data && (
-              <p className="font-arial text-sm text-fg-muted">
+              <p className="text-sm text-fg-muted">
                 {data.total} contact{data.total !== 1 ? 's' : ''}
               </p>
             )}
           </div>
-          <div className="flex items-center gap-3">
-            <div className="w-full sm:w-72">
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="min-w-0 flex-1 sm:w-72 sm:flex-none">
               <ChampRecherche value={recherche} onChange={setRecherche} />
             </div>
             <Link

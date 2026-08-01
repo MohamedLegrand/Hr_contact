@@ -2,6 +2,8 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import EnTete from '../composants/disposition/EnTete'
 import Avatar from '../composants/ui/Avatar'
 import Badge from '../composants/ui/Badge'
+import Bouton from '../composants/ui/Bouton'
+import BoutonIcone from '../composants/ui/BoutonIcone'
 import { IconeCorbeille, IconeCrayon, IconeRetour, IconeEtoile, IconeEtoilePleine } from '../composants/ui/Icones'
 import { useContact } from '../hooks/useContacts'
 import { useSupprimerContact, useModifierContact } from '../hooks/useMutationsContact'
@@ -55,30 +57,31 @@ export default function PageDetailContact() {
 
         <div className="mt-4 flex items-center justify-between gap-4">
           <div className="flex items-center gap-4">
-            <Avatar prenom={contact.prenom} nom={contact.nom} />
+            <Avatar prenom={contact.prenom} nom={contact.nom} taille="lg" />
             <div className="min-w-0">
               <h1 className="truncate font-display text-2xl font-bold">
                 {contact.prenom} {contact.nom}
               </h1>
               {contact.poste && contact.entreprise && (
-                <p className="truncate font-arial text-base text-fg-muted">
+                <p className="truncate text-base text-fg-muted">
                   {contact.poste} — {contact.entreprise}
                 </p>
               )}
             </div>
           </div>
-          <button
+          <BoutonIcone
             onClick={handleToggleFavori}
             disabled={modifierContact.isPending}
+            ton="attention"
             aria-label={contact.est_favori ? 'Retirer des favoris' : 'Ajouter aux favoris'}
-            className="rounded-full p-2 hover:bg-subtle text-fg-muted hover:text-attention"
-          >
-            {contact.est_favori ? (
-              <IconeEtoilePleine className="h-6 w-6 text-attention" />
-            ) : (
-              <IconeEtoile className="h-6 w-6 text-fg-muted/40" />
-            )}
-          </button>
+            icone={
+              contact.est_favori ? (
+                <IconeEtoilePleine className="h-5 w-5 text-attention" />
+              ) : (
+                <IconeEtoile className="h-5 w-5 text-fg-muted/40" />
+              )
+            }
+          />
         </div>
 
         {(contact.etiquettes.length > 0 || contact.groupes.length > 0) && (
@@ -87,12 +90,12 @@ export default function PageDetailContact() {
               <Badge key={etiquette.id} texte={etiquette.nom} couleur={etiquette.couleur} />
             ))}
             {contact.groupes.map((groupe) => (
-              <Badge key={groupe.id} texte={groupe.nom} couleur="#1db954" />
+              <Badge key={groupe.id} texte={groupe.nom} />
             ))}
           </div>
         )}
 
-        <dl className="mt-6 flex flex-col gap-4 rounded-lg border border-border p-4 sm:p-6">
+        <dl className="mt-6 flex flex-col gap-4 rounded-lg border border-border p-6 sm:p-8">
           <div>
             <dt className="text-sm font-medium text-fg-muted">Emails</dt>
             <dd className="text-fg-default flex flex-col gap-1 mt-1">
@@ -152,14 +155,14 @@ export default function PageDetailContact() {
             <IconeCrayon className="h-4 w-4" />
             Modifier
           </Link>
-          <button
+          <Bouton
+            variante="danger"
             onClick={handleSupprimer}
             disabled={supprimerContact.isPending}
-            className="flex items-center gap-1.5 rounded border border-danger px-4 py-2 text-sm font-medium text-danger hover:bg-danger/10 disabled:cursor-not-allowed disabled:opacity-60"
+            icone={<IconeCorbeille className="h-4 w-4" />}
           >
-            <IconeCorbeille className="h-4 w-4" />
             {supprimerContact.isPending ? 'Suppression...' : 'Supprimer'}
-          </button>
+          </Bouton>
         </div>
       </main>
     </div>
