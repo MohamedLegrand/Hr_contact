@@ -32,8 +32,8 @@ export default function PageFormulaireContact() {
   const [nom, setNom] = useState('')
   const [entreprise, setEntreprise] = useState('')
   const [poste, setPoste] = useState('')
-  const [email, setEmail] = useState('')
-  const [telephone, setTelephone] = useState('')
+  const [emails, setEmails] = useState<string[]>([''])
+  const [telephones, setTelephones] = useState<string[]>([''])
   const [adresse, setAdresse] = useState('')
   const [notes, setNotes] = useState('')
   const [etiquetteIds, setEtiquetteIds] = useState<string[]>([])
@@ -45,8 +45,8 @@ export default function PageFormulaireContact() {
       setNom(contactExistant.nom)
       setEntreprise(contactExistant.entreprise ?? '')
       setPoste(contactExistant.poste ?? '')
-      setEmail(contactExistant.emails[0] ?? '')
-      setTelephone(contactExistant.telephones[0] ?? '')
+      setEmails(contactExistant.emails && contactExistant.emails.length > 0 ? contactExistant.emails : [''])
+      setTelephones(contactExistant.telephones && contactExistant.telephones.length > 0 ? contactExistant.telephones : [''])
       setAdresse(contactExistant.adresse ?? '')
       setNotes(contactExistant.notes ?? '')
       setEtiquetteIds(contactExistant.etiquettes.map((etiquette) => etiquette.id))
@@ -79,8 +79,8 @@ export default function PageFormulaireContact() {
       nom,
       entreprise: entreprise || null,
       poste: poste || null,
-      emails: email ? [email] : [],
-      telephones: telephone ? [telephone] : [],
+      emails: emails.map(e => e.trim()).filter(Boolean),
+      telephones: telephones.map(t => t.trim()).filter(Boolean),
       adresse: adresse || null,
       notes: notes || null,
       etiquette_ids: etiquetteIds,
@@ -155,22 +155,91 @@ export default function PageFormulaireContact() {
             onChange={(e) => setPoste(e.target.value)}
           />
 
-          <ChampTexte
-            id="email"
-            type="email"
-            label="Email"
-            icone={<IconeEnveloppe className="h-4 w-4" />}
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
+          {/* Emails */}
+          <div className="flex flex-col gap-2">
+            <span className="text-sm font-medium text-fg-muted flex items-center gap-1.5">
+              <IconeEnveloppe className="h-4 w-4" />
+              Emails
+            </span>
+            {emails.map((val, idx) => (
+              <div key={idx} className="flex items-center gap-2">
+                <div className="flex-1">
+                  <ChampTexte
+                    id={`email-${idx}`}
+                    type="email"
+                    placeholder="adresse@email.com"
+                    icone={<IconeEnveloppe className="h-4 w-4" />}
+                    value={val}
+                    onChange={(e) => {
+                      const copie = [...emails]
+                      copie[idx] = e.target.value
+                      setEmails(copie)
+                    }}
+                  />
+                </div>
+                {emails.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={() => setEmails(emails.filter((_, i) => i !== idx))}
+                    className="p-2 text-danger hover:bg-danger/10 rounded font-semibold text-lg"
+                    title="Supprimer cet email"
+                  >
+                    ×
+                  </button>
+                )}
+              </div>
+            ))}
+            <button
+              type="button"
+              onClick={() => setEmails([...emails, ''])}
+              className="text-xs text-accent hover:underline self-start font-medium mt-1"
+            >
+              + Ajouter un email
+            </button>
+          </div>
 
-          <ChampTexte
-            id="telephone"
-            label="Téléphone"
-            icone={<IconeTelephone className="h-4 w-4" />}
-            value={telephone}
-            onChange={(e) => setTelephone(e.target.value)}
-          />
+          {/* Téléphones */}
+          <div className="flex flex-col gap-2 mt-2">
+            <span className="text-sm font-medium text-fg-muted flex items-center gap-1.5">
+              <IconeTelephone className="h-4 w-4" />
+              Téléphones
+            </span>
+            {telephones.map((val, idx) => (
+              <div key={idx} className="flex items-center gap-2">
+                <div className="flex-1">
+                  <ChampTexte
+                    id={`telephone-${idx}`}
+                    placeholder="+33 6 12 34 56 78"
+                    icone={<IconeTelephone className="h-4 w-4" />}
+                    value={val}
+                    onChange={(e) => {
+                      const copie = [...telephones]
+                      copie[idx] = e.target.value
+                      setTelephones(copie)
+                    }}
+                  />
+                </div>
+                {telephones.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={() => setTelephones(telephones.filter((_, i) => i !== idx))}
+                    className="p-2 text-danger hover:bg-danger/10 rounded font-semibold text-lg"
+                    title="Supprimer ce téléphone"
+                  >
+                    ×
+                  </button>
+                )}
+              </div>
+            ))}
+            <button
+              type="button"
+              onClick={() => setTelephones([...telephones, ''])}
+              className="text-xs text-accent hover:underline self-start font-medium mt-1"
+            >
+              + Ajouter un téléphone
+            </button>
+          </div>
+
 
           <ChampTexte
             id="adresse"

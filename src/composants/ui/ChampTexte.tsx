@@ -2,7 +2,7 @@ import { useState, type InputHTMLAttributes, type ReactNode } from 'react'
 import { IconeOeil, IconeOeilBarre } from './Icones'
 
 interface ChampTexteProps extends InputHTMLAttributes<HTMLInputElement> {
-  label: string
+  label?: string
   icone: ReactNode
   aide?: string
   erreur?: string
@@ -27,10 +27,13 @@ export default function ChampTexte({
 
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-sm font-medium text-fg-muted">
-        {label}
-      </label>
+      {label && (
+        <label htmlFor={id} className="text-sm font-medium text-fg-muted">
+          {label}
+        </label>
+      )}
       <div className="relative">
+
         <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-fg-muted">{icone}</span>
         <input
           id={id}

@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { createEtiquette, deleteEtiquette, getEtiquettes } from '../api/etiquettes'
+import { createEtiquette, deleteEtiquette, getEtiquettes, updateEtiquette } from '../api/etiquettes'
 import type { EtiquetteCreate } from '../types'
 import { useNotifications } from './useNotifications'
 
@@ -33,3 +33,17 @@ export function useSupprimerEtiquette() {
     },
   })
 }
+
+export function useModifierEtiquette() {
+  const queryClient = useQueryClient()
+  const { notifier } = useNotifications()
+  return useMutation({
+    mutationFn: ({ id, payload }: { id: string; payload: EtiquetteCreate }) => updateEtiquette(id, payload),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['etiquettes'] })
+      queryClient.invalidateQueries({ queryKey: ['contacts'] })
+      notifier('Étiquette modifiée', 'succes')
+    },
+  })
+}
+

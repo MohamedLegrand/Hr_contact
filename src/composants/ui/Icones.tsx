@@ -240,3 +240,26 @@ export function IconeChevronBas({ className }: IconeProps) {
     </svg>
   )
 }
+
+export function IconeEtoile({ className }: IconeProps) {
+  return (
+    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M11.48 3.499c.151-.477.833-.477.984 0l1.82 5.758a1 1 0 0 0 .95.69h6.052c.502 0 .71.644.302.94l-4.896 3.56a1 1 0 0 0-.364 1.118l1.82 5.758c.151.477-.417.89-.817.6l-4.896-3.56a1 1 0 0 0-1.176 0l-4.896 3.56c-.4.29-.968-.124-.817-.6l1.82-5.758a1 1 0 0 0-.364-1.118L2.05 11.087c-.408-.295-.2-.94.302-.94h6.052a1 1 0 0 0 .95-.69l1.82-5.758Z"
+      />
+    </svg>
+  )
+}
+
+export function IconeEtoilePleine({ className }: IconeProps) {
+  return (
+    <svg className={className} fill="currentColor" viewBox="0 0 24 24">
+      <path
+        d="M11.48 3.499c.151-.477.833-.477.984 0l1.82 5.758a1 1 0 0 0 .95.69h6.052c.502 0 .71.644.302.94l-4.896 3.56a1 1 0 0 0-.364 1.118l1.82 5.758c.151.477-.417.89-.817.6l-4.896-3.56a1 1 0 0 0-1.176 0l-4.896 3.56c-.4.29-.968-.124-.817-.6l1.82-5.758a1 1 0 0 0-.364-1.118L2.05 11.087c-.408-.295-.2-.94.302-.94h6.052a1 1 0 0 0 .95-.69l1.82-5.758Z"
+      />
+    </svg>
+  )
+}
+

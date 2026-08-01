@@ -57,6 +57,8 @@ export interface Contact {
   groupes: Groupe[]
   cree_par_id: string
   modifie_par_id: string | null
+  cree_par?: Utilisateur | null
+  modifie_par?: Utilisateur | null
   cree_le: string
   modifie_le: string
 }

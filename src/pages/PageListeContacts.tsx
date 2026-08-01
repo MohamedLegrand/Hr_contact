@@ -5,7 +5,7 @@ import TableauContacts from '../composants/contacts/TableauContacts'
 import GrilleCartesContacts from '../composants/contacts/GrilleCartesContacts'
 import ChampRecherche from '../composants/ui/ChampRecherche'
 import EtatVide from '../composants/ui/EtatVide'
-import { IconeChevronBas, IconePlus } from '../composants/ui/Icones'
+import { IconeChevronBas, IconePlus, IconeEtoile, IconeEtoilePleine } from '../composants/ui/Icones'
 import { useContacts } from '../hooks/useContacts'
 import { useEtiquettes } from '../hooks/useEtiquettes'
 import { useGroupes } from '../hooks/useGroupes'
@@ -14,6 +14,7 @@ export default function PageListeContacts() {
   const [recherche, setRecherche] = useState('')
   const [etiquetteId, setEtiquetteId] = useState('')
   const [groupeId, setGroupeId] = useState('')
+  const [favorisUniquement, setFavorisUniquement] = useState(false)
   const [menuOuvert, setMenuOuvert] = useState(false)
 
   const { data: etiquettes } = useEtiquettes()
@@ -22,6 +23,7 @@ export default function PageListeContacts() {
     query: recherche || undefined,
     etiquette_id: etiquetteId || undefined,
     groupe_id: groupeId || undefined,
+    favoris_uniquement: favorisUniquement || undefined,
   })
 
   const filtresActifs = Boolean(etiquetteId || groupeId)
@@ -78,25 +80,43 @@ export default function PageListeContacts() {
           </div>
         </div>
 
-        {aDesOptions && (
-          <div className="relative mt-4 flex flex-wrap items-center gap-3">
+        <div className="relative mt-4 flex flex-wrap items-center gap-3">
+          {aDesOptions && (
             <button
               type="button"
               onClick={() => setMenuOuvert((precedent) => !precedent)}
               className="flex items-center gap-1.5 rounded-full border border-border bg-subtle px-3 py-1.5 text-sm font-medium text-fg-default hover:border-accent"
             >
-              Trier par
+              Filtrer par
               <IconeChevronBas className="h-3.5 w-3.5" />
             </button>
+          )}
 
-            {filtresActifs && nomFiltreActif && (
-              <span className="flex items-center gap-1.5 rounded-full bg-accent/10 px-3 py-1.5 text-sm font-medium text-accent">
-                {nomFiltreActif}
-                <button onClick={reinitialiser} aria-label="Retirer le filtre" className="hover:text-fg-default">
-                  ×
-                </button>
-              </span>
+          <button
+            type="button"
+            onClick={() => setFavorisUniquement((prev) => !prev)}
+            className={`flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium transition-colors ${
+              favorisUniquement
+                ? 'border-attention bg-attention/10 text-attention'
+                : 'border-border bg-subtle text-fg-default hover:border-accent'
+            }`}
+          >
+            {favorisUniquement ? (
+              <IconeEtoilePleine className="h-4 w-4 text-attention animate-pulse" />
+            ) : (
+              <IconeEtoile className="h-4 w-4 text-fg-muted" />
             )}
+            Favoris
+          </button>
+
+          {filtresActifs && nomFiltreActif && (
+            <span className="flex items-center gap-1.5 rounded-full bg-accent/10 px-3 py-1.5 text-sm font-medium text-accent">
+              {nomFiltreActif}
+              <button onClick={reinitialiser} aria-label="Retirer le filtre" className="hover:text-fg-default">
+                ×
+              </button>
+            </span>
+          )}
 
             {menuOuvert && (
               <>
@@ -143,8 +163,7 @@ export default function PageListeContacts() {
                 </div>
               </>
             )}
-          </div>
-        )}
+        </div>
 
         <div className="mt-6 overflow-hidden rounded-lg border border-border">
           {isLoading && <p className="px-4 py-8 text-center text-sm text-fg-muted">Chargement...</p>}

@@ -4,8 +4,9 @@ import EnTete from '../composants/disposition/EnTete'
 import Badge from '../composants/ui/Badge'
 import ChampTexte from '../composants/ui/ChampTexte'
 import EtatVide from '../composants/ui/EtatVide'
-import { IconeCorbeille, IconeGroupe, IconePlus } from '../composants/ui/Icones'
-import { useCreerGroupe, useGroupes, useSupprimerGroupe } from '../hooks/useGroupes'
+import { IconeCorbeille, IconeGroupe, IconePlus, IconeCrayon } from '../composants/ui/Icones'
+import { useCreerGroupe, useGroupes, useSupprimerGroupe, useModifierGroupe } from '../hooks/useGroupes'
+import type { Groupe } from '../types'
 
 function extraireMessageErreur(erreur: unknown, messageParDefaut: string): string {
   if (axios.isAxiosError(erreur) && typeof erreur.response?.data?.detail === 'string') {
@@ -18,9 +19,14 @@ export default function PageGroupes() {
   const { data: groupes, isLoading, isError } = useGroupes()
   const creerGroupe = useCreerGroupe()
   const supprimerGroupe = useSupprimerGroupe()
+  const modifierGroupe = useModifierGroupe()
 
   const [nom, setNom] = useState('')
   const [erreurCreation, setErreurCreation] = useState<string | null>(null)
+
+  const [editionId, setEditionId] = useState<string | null>(null)
+  const [nomEdition, setNomEdition] = useState('')
+  const [erreurEdition, setErreurEdition] = useState<string | null>(null)
 
   async function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -36,6 +42,23 @@ export default function PageGroupes() {
   async function handleSupprimer(id: string) {
     if (!window.confirm('Supprimer cette catégorie ?')) return
     await supprimerGroupe.mutateAsync(id)
+  }
+
+  function handleActiverEdition(groupe: Groupe) {
+    setEditionId(groupe.id)
+    setNomEdition(groupe.nom)
+    setErreurEdition(null)
+  }
+
+  async function handleValiderEdition(e: SubmitEvent<HTMLFormElement>, id: string) {
+    e.preventDefault()
+    setErreurEdition(null)
+    try {
+      await modifierGroupe.mutateAsync({ id, payload: { nom: nomEdition } })
+      setEditionId(null)
+    } catch (erreur) {
+      setErreurEdition(extraireMessageErreur(erreur, 'Impossible de modifier la catégorie'))
+    }
   }
 
   return (
@@ -88,15 +111,61 @@ export default function PageGroupes() {
           {groupes && groupes.length > 0 && (
             <ul className="divide-y divide-border">
               {groupes.map((groupe) => (
-                <li key={groupe.id} className="flex items-center justify-between px-4 py-3">
-                  <Badge texte={groupe.nom} />
-                  <button
-                    onClick={() => handleSupprimer(groupe.id)}
-                    className="flex items-center gap-1 text-sm font-medium text-danger hover:underline"
-                  >
-                    <IconeCorbeille className="h-4 w-4" />
-                    <span className="hidden sm:inline">Supprimer</span>
-                  </button>
+                <li key={groupe.id} className="flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+                  {editionId === groupe.id ? (
+                    <div className="w-full">
+                      <form onSubmit={(e) => handleValiderEdition(e, groupe.id)} className="flex flex-1 items-center gap-2">
+                        <div className="flex-1">
+                          <input
+                            type="text"
+                            required
+                            value={nomEdition}
+                            onChange={(e) => setNomEdition(e.target.value)}
+                            className="w-full rounded border border-border bg-subtle px-3 py-1.5 text-sm text-fg-default outline-none focus:border-accent"
+                          />
+                        </div>
+                        <div className="flex gap-2">
+                          <button
+                            type="submit"
+                            disabled={modifierGroupe.isPending}
+                            className="rounded bg-success px-3 py-1.5 text-xs font-semibold text-white hover:bg-success/90"
+                          >
+                            Sauvegarder
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setEditionId(null)}
+                            className="rounded border border-border px-3 py-1.5 text-xs font-medium text-fg-default hover:bg-subtle"
+                          >
+                            Annuler
+                          </button>
+                        </div>
+                      </form>
+                      {erreurEdition && (
+                        <p className="mt-2 text-xs text-danger">{erreurEdition}</p>
+                      )}
+                    </div>
+                  ) : (
+                    <>
+                      <Badge texte={groupe.nom} />
+                      <div className="flex items-center gap-3">
+                        <button
+                          onClick={() => handleActiverEdition(groupe)}
+                          className="flex items-center gap-1 text-sm font-medium text-accent hover:underline"
+                        >
+                          <IconeCrayon className="h-4 w-4" />
+                          <span>Modifier</span>
+                        </button>
+                        <button
+                          onClick={() => handleSupprimer(groupe.id)}
+                          className="flex items-center gap-1 text-sm font-medium text-danger hover:underline"
+                        >
+                          <IconeCorbeille className="h-4 w-4" />
+                          <span>Supprimer</span>
+                        </button>
+                      </div>
+                    </>
+                  )}
                 </li>
               ))}
             </ul>
@@ -106,3 +175,4 @@ export default function PageGroupes() {
     </div>
   )
 }
+

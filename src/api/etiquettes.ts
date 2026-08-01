@@ -14,3 +14,9 @@ export async function createEtiquette(payload: EtiquetteCreate): Promise<Etiquet
 export async function deleteEtiquette(id: string): Promise<void> {
   await client.delete(`/etiquettes/${id}`)
 }
+
+export async function updateEtiquette(id: string, payload: EtiquetteCreate): Promise<Etiquette> {
+  const { data } = await client.put<Etiquette>(`/etiquettes/${id}`, payload)
+  return data
+}
+
